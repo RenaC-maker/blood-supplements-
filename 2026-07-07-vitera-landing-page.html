@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitera — Your Blood, Decoded. Your Supplements, Personalized.</title>
+<meta name="description" content="Vitera turns your blood test into a personalized supplement plan. Clinician-reviewed, built for Asia. For individuals, families, and clinics.">
+<style>
+  :root{
+    --teal:#0f7b6c;
+    --teal-dark:#0b5c51;
+    --teal-light:#e6f4f1;
+    --mint:#d9efe9;
+    --ink:#12332e;
+    --slate:#4a5f5a;
+    --sand:#faf8f4;
+    --white:#ffffff;
+    --amber:#e8a13a;
+    --line:#dbe7e3;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(15,123,108,.10);
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    font-size:18px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+  h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:800}
+  h2{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800}
+  h3{font-size:1.25rem;font-weight:700}
+  p{color:var(--slate)}
+  a{color:var(--teal);text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .btn{
+    display:inline-block;background:var(--teal);color:#fff;font-weight:700;
+    padding:15px 28px;border-radius:999px;border:0;cursor:pointer;font-size:1.05rem;
+    transition:transform .15s ease,background .2s ease;white-space:nowrap;
+  }
+  .btn:hover{background:var(--teal-dark);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+  .btn-ghost:hover{background:var(--teal-light);color:var(--teal-dark)}
+  .btn-amber{background:var(--amber);color:#3a2a06}
+  .btn-amber:hover{background:#d8901f}
+  .eyebrow{
+    display:inline-block;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;
+    font-weight:700;color:var(--teal);background:var(--teal-light);
+    padding:6px 14px;border-radius:999px;margin-bottom:18px;
+  }
+  section{padding:84px 0}
+  .center{text-align:center}
+  .muted{color:var(--slate)}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:var(--maxw);margin:0 auto}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.35rem;color:var(--ink)}
+  .logo .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--teal),#37b39c);display:inline-block;position:relative}
+  .logo .dot::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff;opacity:.85}
+  .nav-links{display:flex;align-items:center;gap:28px}
+  .nav-links a{color:var(--slate);font-weight:600;font-size:.98rem}
+  .nav-links a:hover{color:var(--teal)}
+  @media(max-width:820px){.nav-links a:not(.btn){display:none}}
+
+  /* HERO */
+  .hero{background:linear-gradient(180deg,var(--teal-light) 0%,#fff 100%);padding:72px 0 90px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero p.lead{font-size:1.2rem;margin:22px 0 28px;max-width:34ch}
+  .capture{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);max-width:480px}
+  .capture form{display:flex;gap:10px;flex-wrap:wrap}
+  .capture input{flex:1;min-width:200px;padding:14px 16px;border:1px solid var(--line);border-radius:999px;font-size:1rem}
+  .capture input:focus{outline:2px solid var(--teal);border-color:transparent}
+  .capture small{display:block;margin-top:10px;color:var(--slate);font-size:.85rem}
+  .trust-row{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:var(--slate);font-size:.9rem;font-weight:600}
+  .trust-row span{display:flex;align-items:center;gap:7px}
+  .check{color:var(--teal);font-weight:900}
+  /* hero card */
+  .hero-card{background:#fff;border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line);padding:26px;position:relative}
+  .hero-card h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--slate);margin-bottom:4px}
+  .hero-card .name{font-size:1.15rem;font-weight:800;margin-bottom:18px}
+  .bio{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+  .bio:first-of-type{border-top:0}
+  .bio .lbl{font-weight:700;color:var(--ink);font-size:.98rem}
+  .bio .sub{font-size:.8rem;color:var(--slate)}
+  .pill{font-size:.75rem;font-weight:800;padding:5px 11px;border-radius:999px}
+  .pill.low{background:#fdeede;color:#a5610f}
+  .pill.ok{background:var(--mint);color:var(--teal-dark)}
+  .pill.high{background:#fbe4e4;color:#b23c3c}
+  .rec{margin-top:18px;background:var(--sand);border-radius:12px;padding:14px 16px;font-size:.9rem}
+  .rec b{color:var(--teal-dark)}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding:48px 0 64px}}
+
+  /* LOGO STRIP */
+  .strip{background:var(--sand);padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .strip-inner{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;color:var(--slate);font-weight:700;letter-spacing:.03em;font-size:.95rem;opacity:.8}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;position:relative}
+  .step .num{width:44px;height:44px;border-radius:12px;background:var(--teal-light);color:var(--teal-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:16px}
+  .step h3{margin-bottom:8px}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+
+  /* BIOMARKERS */
+  .marker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+  .marker{background:var(--sand);border-radius:14px;padding:24px;border:1px solid var(--line)}
+  .marker .ico{font-size:1.6rem;margin-bottom:10px}
+  .marker h3{font-size:1.1rem;margin-bottom:6px}
+  .marker p{font-size:.95rem}
+  @media(max-width:820px){.marker-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.marker-grid{grid-template-columns:1fr}}
+
+  /* SPLIT SAMPLE */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .stack-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+  .stack-card .head{background:var(--teal);color:#fff;padding:20px 24px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+  .supp{display:flex;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line)}
+  .supp:last-child{border-bottom:0}
+  .supp .badge{width:46px;height:46px;border-radius:12px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+  .supp .info{flex:1}
+  .supp .info b{display:block;color:var(--ink)}
+  .supp .info span{font-size:.85rem;color:var(--slate)}
+  .supp .why{font-size:.8rem;color:var(--teal-dark);font-weight:700;text-align:right;max-width:34%}
+  @media(max-width:820px){.split{grid-template-columns:1fr;gap:32px}}
+
+  /* PRICING */
+  .pricing{background:var(--teal-light)}
+  .tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;align-items:stretch}
+  .tier{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column}
+  .tier.pop{border:2px solid var(--teal);box-shadow:var(--shadow);position:relative}
+  .tier.pop .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--amber);color:#3a2a06;font-weight:800;font-size:.75rem;padding:6px 16px;border-radius:999px;text-transform:uppercase;letter-spacing:.08em}
+  .tier h3{font-size:1.3rem}
+  .price{font-size:2.4rem;font-weight:800;color:var(--ink);margin:14px 0 4px}
+  .price small{font-size:.95rem;font-weight:600;color:var(--slate)}
+  .tier ul{list-style:none;margin:20px 0 26px}
+  .tier li{padding:9px 0;padding-left:28px;position:relative;font-size:.98rem;color:var(--slate)}
+  .tier li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:900}
+  .tier .btn{margin-top:auto;text-align:center}
+  @media(max-width:820px){.tier-grid{grid-template-columns:1fr}}
+  .pay-strip{margin-top:42px;text-align:center}
+  .pay-strip .lock{font-weight:700;color:var(--teal-dark);font-size:.95rem}
+  .pay-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .pay-badges span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 15px;font-weight:800;font-size:.82rem;color:var(--slate);letter-spacing:.01em}
+
+  /* B2B BAND */
+  .b2b{background:var(--ink);color:#dCEeea}
+  .b2b .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
+  .b2b h2{color:#fff}
+  .b2b p{color:#b6ccc6}
+  .b2b .feat{display:flex;gap:14px;margin-top:22px}
+  .b2b .feat div{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px}
+  .b2b .feat b{color:#fff;display:block;font-size:1.4rem}
+  .b2b .feat span{font-size:.85rem;color:#a9c2bc}
+  .b2b-cta{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:28px;text-align:center}
+  @media(max-width:820px){.b2b .wrap{grid-template-columns:1fr;gap:28px}.b2b .feat{flex-direction:column}}
+
+  /* AUDIENCE */
+  .aud-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+  .aud{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+  .aud .ico{font-size:1.8rem;margin-bottom:8px}
+  .aud b{display:block;color:var(--ink)}
+  .aud span{font-size:.85rem;color:var(--slate)}
+  @media(max-width:820px){.aud-grid{grid-template-columns:1fr 1fr}}
+
+  /* FAQ */
+  .faq{max-width:820px;margin:44px auto 0}
+  details{background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:4px 22px;margin-bottom:14px}
+  summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.5rem;color:var(--teal);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 0 20px;font-size:.98rem}
+
+  /* FINAL CTA */
+  .final{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dark) 100%);color:#fff;text-align:center}
+  .final h2{color:#fff}
+  .final p{color:#d5ece7;max-width:52ch;margin:16px auto 30px}
+  .final form{display:flex;gap:10px;max-width:460px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+  .final input{flex:1;min-width:220px;padding:15px 18px;border:0;border-radius:999px;font-size:1rem}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#9db7b1;padding:56px 0 30px;font-size:.92rem}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px}
+  footer h5{color:#fff;font-size:.95rem;margin-bottom:14px;letter-spacing:.02em}
+  footer a{color:#9db7b1;display:block;padding:5px 0}
+  footer a:hover{color:#fff}
+  .disclaimer{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;font-size:.82rem;color:#7f9a94;line-height:1.6}
+  .disclaimer strong{color:#b9d0cb}
+  @media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo"><span class="dot"></span>Vitera</div>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#measure">What we measure</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#clinics">For clinics</a>
+      <a href="#signup" class="btn">Get early access</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Blood-test-guided nutrition</span>
+      <h1>Your blood, decoded. Your supplements, personalized.</h1>
+      <p class="lead">Upload a standard blood test and Vitera turns it into a clear, clinician-reviewed supplement plan — no guessing, no generic multivitamins.</p>
+      <div class="capture" id="signup">
+        <form onsubmit="return handleSignup(event,'hero')">
+          <input type="email" placeholder="Enter your email" required aria-label="Email address">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </form>
+        <small>Be first to try Vitera in Southeast Asia. No spam — just your invite.</small>
+      </div>
+      <div class="trust-row">
+        <span><span class="check">✓</span> Clinician-reviewed</span>
+        <span><span class="check">✓</span> Works with any lab report</span>
+        <span><span class="check">✓</span> Built for Asia</span>
+      </div>
+    </div>
+
+    <!-- Sample result card -->
+    <div class="hero-card" aria-label="Sample blood result preview">
+      <h4>Sample report</h4>
+      <div class="name">Your biomarker snapshot</div>
+      <div class="bio">
+        <div><div class="lbl">Vitamin D</div><div class="sub">25(OH)D · 18 ng/mL</div></div>
+        <span class="pill low">Low</span>
+      </div>
+      <div class="bio">
+        <div><div class="lbl">Ferritin (iron)</div><div class="sub">22 µg/L</div></div>
+        <span class="pill low">Low</span>
+      </div>
+      <div class="bio">
+        <div><div class="lbl">Vitamin B12</div><div class="sub">410 pg/mL</div></div>
+        <span class="pill ok">Optimal</span>
+      </div>
+      <div class="bio">
+        <div><div class="lbl">HbA1c</div><div class="sub">5.9%</div></div>
+        <span class="pill high">Watch</span>
+      </div>
+      <div class="rec">Vitera suggests: <b>Vitamin D3 + K2</b>, <b>gentle iron with vitamin C</b>, and a <b>fibre-forward routine</b> to support blood sugar. <em>Always confirmed with a clinician.</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span>Compatible with reports from</span>
+    <span>· Hospital labs ·</span>
+    <span>· Clinic panels ·</span>
+    <span>· Pharmacy screenings ·</span>
+    <span>· Home test kits ·</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap center">
+    <span class="eyebrow">How it works</span>
+    <h2>From blood test to personalized plan in three steps</h2>
+    <p class="muted" style="max-width:56ch;margin:16px auto 0">No new needles required — Vitera reads the results you already have, or helps you get a test near you.</p>
+  </div>
+  <div class="wrap">
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Test</h3>
+        <p>Use a recent blood test, get one at a partner lab, or order a home kit. Vitera reads standard panels — no special test needed.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Analyze</h3>
+        <p>We map dozens of biomarkers against optimal ranges and flag what's low, high, or worth watching — in plain language.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Personalize</h3>
+        <p>Get a clinician-reviewed supplement and lifestyle plan matched to your results, age, and goals — reviewed as your numbers change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE MEASURE -->
+<section id="measure" style="background:var(--sand)">
+  <div class="wrap center">
+    <span class="eyebrow">What we measure</span>
+    <h2>The biomarkers that shape how you feel</h2>
+    <p class="muted" style="max-width:56ch;margin:16px auto 0">Vitera reads across the categories that matter most for energy, immunity, and long-term health.</p>
+  </div>
+  <div class="wrap">
+    <div class="marker-grid">
+      <div class="marker"><div class="ico">🩸</div><h3>Iron &amp; blood health</h3><p>Ferritin, haemoglobin, iron saturation — behind fatigue, focus, and recovery.</p></div>
+      <div class="marker"><div class="ico">☀️</div><h3>Vitamins</h3><p>Vitamin D, B12, folate — commonly low across Asian populations and easy to correct.</p></div>
+      <div class="marker"><div class="ico">💪</div><h3>Minerals</h3><p>Magnesium, calcium, zinc — for muscle, bone, sleep, and immune support.</p></div>
+      <div class="marker"><div class="ico">🍬</div><h3>Metabolic &amp; blood sugar</h3><p>Glucose, HbA1c, insulin markers — early signals worth acting on.</p></div>
+      <div class="marker"><div class="ico">❤️</div><h3>Heart &amp; lipids</h3><p>Cholesterol, triglycerides, HDL/LDL — mapped to diet and supplement support.</p></div>
+      <div class="marker"><div class="ico">🛡️</div><h3>Inflammation &amp; thyroid</h3><p>hs-CRP, TSH and more — context for energy, weight, and wellbeing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE STACK -->
+<section>
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Your personalized stack</span>
+      <h2>Not a generic multivitamin. Yours.</h2>
+      <p style="margin:18px 0 22px">Two people rarely need the same supplements. Vitera builds a plan around <b>your</b> results — what to take, why it's there, and what to skip so you're not overpaying for pills you don't need.</p>
+      <p class="muted">Every plan is reviewed by a licensed clinician before it reaches you, and updated when you retest.</p>
+      <a href="#pricing" class="btn" style="margin-top:26px">See plans &amp; pricing</a>
+    </div>
+    <div class="stack-card" aria-label="Sample supplement plan">
+      <div class="head"><span>Recommended for you</span><span>4 items</span></div>
+      <div class="supp"><div class="badge">☀️</div><div class="info"><b>Vitamin D3 + K2</b><span>2,000 IU · daily with a meal</span></div><div class="why">Low Vit D</div></div>
+      <div class="supp"><div class="badge">🩸</div><div class="info"><b>Gentle Iron + Vitamin C</b><span>Every other day · empty stomach</span></div><div class="why">Low ferritin</div></div>
+      <div class="supp"><div class="badge">🌙</div><div class="info"><b>Magnesium Glycinate</b><span>Evening · supports sleep</span></div><div class="why">Recovery</div></div>
+      <div class="supp"><div class="badge">🐟</div><div class="info"><b>Omega-3 (EPA/DHA)</b><span>Daily · heart &amp; brain</span></div><div class="why">Lipids</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section style="background:var(--sand)">
+  <div class="wrap center">
+    <span class="eyebrow">Who it's for</span>
+    <h2>Made for everyone who reads a blood report</h2>
+  </div>
+  <div class="wrap">
+    <div class="aud-grid">
+      <div class="aud"><div class="ico">🧑</div><b>Individuals</b><span>Take the guesswork out of your supplement shelf.</span></div>
+      <div class="aud"><div class="ico">👵</div><b>Older adults</b><span>Large text, clear guidance, family-friendly sharing.</span></div>
+      <div class="aud"><div class="ico">🩺</div><b>Doctors &amp; nurses</b><span>Faster, consistent nutrient guidance for patients.</span></div>
+      <div class="aud"><div class="ico">💊</div><b>Pharmacists &amp; clinics</b><span>Add a personalized-nutrition service in minutes.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing">
+  <div class="wrap center">
+    <span class="eyebrow">Pricing</span>
+    <h2>Simple plans for individuals</h2>
+    <p class="muted" style="max-width:52ch;margin:16px auto 0">Start free with your existing blood test. Prices in Malaysian Ringgit (RM), billed monthly. Secure checkout via senangPay.</p>
+  </div>
+  <div class="wrap">
+    <div class="tier-grid">
+      <div class="tier">
+        <h3>Insight</h3>
+        <div class="price">Free</div>
+        <p class="muted">Understand your results.</p>
+        <ul>
+          <li>Upload one blood report</li>
+          <li>Biomarker breakdown in plain language</li>
+          <li>Top 3 supplement suggestions</li>
+          <li>General lifestyle tips</li>
+        </ul>
+        <a href="#signup" class="btn btn-ghost">Start free</a>
+      </div>
+      <div class="tier pop">
+        <span class="tag">Most popular</span>
+        <h3>Personalized</h3>
+        <div class="price">RM39<small> /month</small></div>
+        <p class="muted">Your full plan, kept current.</p>
+        <ul>
+          <li>Everything in Insight</li>
+          <li>Complete personalized supplement stack</li>
+          <li>Clinician-reviewed recommendations</li>
+          <li>Re-analysis with every new test</li>
+          <li>Optional supplements delivered to you</li>
+        </ul>
+        <a href="#" class="btn" onclick="return goToCheckout('personalized')">Subscribe securely</a>
+      </div>
+      <div class="tier">
+        <h3>Family</h3>
+        <div class="price">RM89<small> /month</small></div>
+        <p class="muted">Care for the whole household.</p>
+        <ul>
+          <li>Up to 5 members</li>
+          <li>Personalized plan for each person</li>
+          <li>Elderly-friendly shared dashboard</li>
+          <li>Priority clinician review</li>
+        </ul>
+        <a href="#" class="btn btn-ghost" onclick="return goToCheckout('family')">Subscribe securely</a>
+      </div>
+    </div>
+    <div class="pay-strip">
+      <div class="lock">🔒 Secure checkout via senangPay — your card details never touch this site</div>
+      <div class="pay-badges">
+        <span>FPX Online Banking</span><span>Visa</span><span>Mastercard</span><span>Touch ’n Go</span><span>GrabPay</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- B2B / CLINICS -->
+<section id="clinics" class="b2b">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#bfe6df">For clinics &amp; pharmacies</span>
+      <h2>Offer personalized nutrition under your own brand</h2>
+      <p>Give your doctors, nurses, and pharmacists an instant, consistent way to translate blood results into trusted supplement guidance — white-labelled to your practice.</p>
+      <div class="feat">
+        <div><b>&lt;60s</b><span>From report to draft plan</span></div>
+        <div><b>Bulk</b><span>Manage patients in one dashboard</span></div>
+        <div><b>API</b><span>Connect to your lab or EMR</span></div>
+      </div>
+    </div>
+    <div class="b2b-cta">
+      <h3 style="color:#fff">Partner with Vitera</h3>
+      <p style="margin:12px 0 20px">Book a walkthrough for your clinic, pharmacy, or lab.</p>
+      <a href="#signup" class="btn btn-amber">Request a demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap center">
+    <span class="eyebrow">FAQ</span>
+    <h2>Questions, answered</h2>
+  </div>
+  <div class="wrap faq">
+    <details open>
+      <summary>Do I need a special blood test?</summary>
+      <p>No. Vitera reads standard blood panels from hospitals, clinics, pharmacies, and most home test kits. If you don't have a recent test, we can point you to a partner near you.</p>
+    </details>
+    <details>
+      <summary>Is this medical advice?</summary>
+      <p>No. Vitera provides educational, wellness-focused nutrition guidance and is reviewed by licensed clinicians. It does not diagnose, treat, or replace care from your own doctor. Always consult a healthcare professional before starting or stopping any supplement, especially if you're pregnant, on medication, or managing a condition.</p>
+    </details>
+    <details>
+      <summary>Which countries do you support?</summary>
+      <p>We're launching across Southeast Asia first, with English-language support and units common to Asian labs. Join the waitlist to get your invite as we open your region.</p>
+    </details>
+    <details>
+      <summary>Do I have to buy supplements from Vitera?</summary>
+      <p>Never. Your plan tells you exactly what to look for so you can buy anywhere. Delivery through Vitera is an optional convenience, not a requirement.</p>
+    </details>
+    <details>
+      <summary>How is my health data handled?</summary>
+      <p>Your data is encrypted and never sold. You can export or delete it at any time. Clinic and pharmacy partners access only the patients they serve.</p>
+    </details>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <h2>Stop guessing what your body needs</h2>
+    <p>Join the Vitera waitlist and turn your next blood test into a plan that's actually yours.</p>
+    <form onsubmit="return handleSignup(event,'final')">
+      <input type="email" placeholder="Enter your email" required aria-label="Email address">
+      <button class="btn btn-amber" type="submit">Get early access</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:12px"><span class="dot"></span>Vitera</div>
+        <p style="color:#9db7b1;max-width:34ch">Blood-test-guided, clinician-reviewed nutrition — built for Asia.</p>
+      </div>
+      <div>
+        <h5>Product</h5>
+        <a href="#how">How it works</a>
+        <a href="#measure">What we measure</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div>
+        <h5>For partners</h5>
+        <a href="#clinics">Clinics</a>
+        <a href="#clinics">Pharmacies</a>
+        <a href="#clinics">Labs &amp; API</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="#signup">Waitlist</a>
+        <a href="#">Privacy</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <strong>Medical disclaimer:</strong> Vitera is a wellness and educational tool. It does not provide medical diagnosis or treatment and is not a substitute for professional medical advice. Supplement suggestions are general in nature and reviewed for wellness purposes only. Always consult a qualified healthcare professional before making changes to your supplements, diet, or medication — particularly if you are pregnant or breastfeeding, taking medication, or managing a medical condition. Individual results vary.
+      <br><br>© 2026 Vitera (placeholder brand — for demonstration). All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ============================================================
+     PAYMENT SETUP  —  senangPay Payment Form links
+     ------------------------------------------------------------
+     1. Log in to your senangPay dashboard (app.senangpay.my).
+     2. Product > Add Product: create one payment form per paid
+        plan (Personalized RM39, Family RM89). Set it to recurring
+        if you want auto-monthly billing.
+     3. Open each product, copy its Form URL, and paste it below
+        in place of the PASTE_... text.
+     SECURITY: never put your senangPay SECRET KEY in this file.
+     Payment forms are hosted by senangPay, so cards + FPX are
+     handled entirely on their PCI-compliant page.
+     ============================================================ */
+  const PAY_LINKS = {
+    personalized: "https://app.senangpay.my/payment/PASTE_PERSONALIZED_FORM_ID",
+    family:       "https://app.senangpay.my/payment/PASTE_FAMILY_FORM_ID"
+  };
+  function goToCheckout(plan){
+    var url = PAY_LINKS[plan];
+    if(!url || url.indexOf("PASTE_") !== -1){
+      alert("Checkout isn't connected yet.\n\nCreate a senangPay payment form for the \""+plan+"\" plan, then paste its link into the PAY_LINKS section near the bottom of this HTML file.");
+      return false;
+    }
+    window.location.href = url;
+    return false;
+  }
+  function handleSignup(e, source){
+    e.preventDefault();
+    var form = e.target;
+    var email = form.querySelector('input[type=email]').value;
+    form.innerHTML = '<div style="width:100%;text-align:center;font-weight:700;color:'+(source==='final'?'#fff':'var(--teal-dark)')+';padding:6px 0">✓ You\'re on the list — we\'ll email your invite to '+email+'</div>';
+    return false;
+  }
+</script>
+</body>
+</html>
